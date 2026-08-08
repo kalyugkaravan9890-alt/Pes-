@@ -1,0 +1,1066 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Paradise English Boarding School</title>
+    <style>
+        :root {
+            --primary: #4A3F9D;
+            --primary-dark: #372E7A;
+            --primary-light: #EEECF9;
+            --accent: #FFB800;
+            --bg-color: #F4F5FA;
+            --card-bg: #FFFFFF;
+            --text-main: #2C2C2E;
+            --text-sub: #6C6C70;
+            --border-color: #E2E2E9;
+            --success: #28A745;
+            --danger: #DC3545;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+        }
+
+        body {
+            background-color: #121216;
+            color: var(--text-main);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        /* Responsive Shell */
+        .app-shell {
+            width: 100%;
+            max-width: 480px;
+            height: 100vh;
+            max-height: 920px;
+            background-color: var(--bg-color);
+            display: flex;
+            flex-direction: column;
+            position: relative;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.4);
+            border-radius: 20px;
+            overflow: hidden;
+        }
+
+        /* Decorated Login View */
+        .login-screen {
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(160deg, #4A3F9D 0%, #2A2363 100%);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            padding: 24px;
+            position: absolute;
+            top: 0;
+            left: 0;
+            z-index: 1000;
+            overflow-y: auto;
+        }
+
+        .login-card {
+            width: 100%;
+            background: rgba(255, 255, 255, 0.98);
+            backdrop-filter: blur(10px);
+            border-radius: 24px;
+            padding: 32px 24px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.25);
+            text-align: center;
+        }
+
+        .logo-container {
+            width: 110px;
+            height: 110px;
+            margin: 0 auto 12px auto;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .school-title {
+            color: var(--primary-dark);
+            font-size: 19px;
+            font-weight: 800;
+            letter-spacing: -0.3px;
+            margin-bottom: 3px;
+        }
+
+        .school-subtitle {
+            color: var(--text-sub);
+            font-size: 11px;
+            font-weight: 600;
+            margin-bottom: 24px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        /* Clear Padded Inputs */
+        .input-group {
+            margin-bottom: 16px;
+            text-align: left;
+        }
+
+        .input-group label {
+            display: block;
+            font-size: 12px;
+            font-weight: 700;
+            color: var(--primary-dark);
+            margin-bottom: 6px;
+            margin-left: 2px;
+        }
+
+        .input-wrapper {
+            position: relative;
+            display: flex;
+            align-items: center;
+        }
+
+        .input-icon {
+            position: absolute;
+            left: 14px;
+            font-size: 16px;
+            color: var(--text-sub);
+        }
+
+        .input-wrapper input {
+            width: 100%;
+            padding: 13px 14px 13px 42px;
+            border: 2px solid var(--border-color);
+            border-radius: 12px;
+            font-size: 14px;
+            font-weight: 500;
+            outline: none;
+            transition: all 0.2s ease;
+            background: #FAFAFC;
+        }
+
+        .input-wrapper input:focus {
+            border-color: var(--primary);
+            background: #FFFFFF;
+            box-shadow: 0 0 0 3px rgba(74, 63, 157, 0.15);
+        }
+
+        .btn-login {
+            width: 100%;
+            padding: 14px;
+            background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
+            color: white;
+            border: none;
+            border-radius: 12px;
+            font-size: 15px;
+            font-weight: 700;
+            cursor: pointer;
+            margin-top: 8px;
+            box-shadow: 0 6px 16px rgba(74, 63, 157, 0.35);
+            transition: transform 0.1s ease;
+        }
+
+        .btn-login:active {
+            transform: scale(0.98);
+        }
+
+        /* Header View */
+        .header {
+            background: var(--primary);
+            color: white;
+            padding: 16px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: sticky;
+            top: 0;
+            z-index: 90;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+        }
+
+        .header h1 {
+            font-size: 15px;
+            font-weight: 700;
+        }
+
+        .user-info {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .avatar {
+            width: 36px;
+            height: 36px;
+            background-color: rgba(255,255,255,0.25);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            font-size: 13px;
+            overflow: hidden;
+            border: 2px solid rgba(255,255,255,0.4);
+        }
+
+        .avatar img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .logout-btn {
+            background: rgba(255,255,255,0.2);
+            color: white;
+            border: none;
+            padding: 6px 12px;
+            border-radius: 12px;
+            font-size: 11px;
+            font-weight: 600;
+            cursor: pointer;
+        }
+
+        /* Main Content Scroll Area */
+        .content-area {
+            flex: 1;
+            padding: 16px;
+            padding-bottom: 80px;
+            overflow-y: auto;
+        }
+
+        /* UI Cards & Elements */
+        .section-title {
+            font-size: 15px;
+            font-weight: 700;
+            color: var(--text-main);
+            margin: 14px 0 10px 0;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .card {
+            background: var(--card-bg);
+            border-radius: 16px;
+            padding: 14px;
+            margin-bottom: 12px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.03);
+            border: 1px solid var(--border-color);
+        }
+
+        .card-item {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 10px 0;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .card-item:last-child {
+            border-bottom: none;
+        }
+
+        .icon-box {
+            width: 42px;
+            height: 42px;
+            border-radius: 12px;
+            background: var(--primary-light);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 18px;
+            color: var(--primary);
+            flex-shrink: 0;
+        }
+
+        .item-text h4 {
+            font-size: 14px;
+            color: var(--text-main);
+            font-weight: 600;
+        }
+
+        .item-text p {
+            font-size: 12px;
+            color: var(--text-sub);
+            margin-top: 2px;
+        }
+
+        .item-date {
+            margin-left: auto;
+            font-size: 11px;
+            color: var(--text-sub);
+            text-align: right;
+        }
+
+        /* Form Inputs & Buttons Inside App */
+        .form-group {
+            margin-bottom: 12px;
+            text-align: left;
+        }
+
+        .form-group label {
+            display: block;
+            font-size: 12px;
+            color: var(--text-sub);
+            margin-bottom: 4px;
+            font-weight: 600;
+        }
+
+        .form-group input, .form-group select, .form-group textarea {
+            width: 100%;
+            padding: 10px 12px;
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            font-size: 14px;
+            outline: none;
+        }
+
+        .btn {
+            width: 100%;
+            padding: 12px;
+            background-color: var(--primary);
+            color: white;
+            border: none;
+            border-radius: 10px;
+            font-weight: 600;
+            font-size: 14px;
+            cursor: pointer;
+            margin-top: 8px;
+        }
+
+        .btn-success { background-color: var(--success); }
+        .btn-danger { background-color: var(--danger); }
+
+        /* Attendance Styles */
+        .att-row {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 10px 0;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .att-student {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .att-student img {
+            width: 38px;
+            height: 38px;
+            border-radius: 50%;
+            object-fit: cover;
+        }
+
+        .att-actions {
+            display: flex;
+            gap: 6px;
+        }
+
+        .btn-toggle {
+            padding: 6px 12px;
+            border-radius: 20px;
+            border: 1px solid var(--border-color);
+            background: white;
+            font-size: 12px;
+            cursor: pointer;
+            font-weight: 600;
+        }
+
+        .btn-toggle.present {
+            background-color: #E6F4EA;
+            color: var(--success);
+            border-color: var(--success);
+        }
+
+        .btn-toggle.absent {
+            background-color: #FCE8E6;
+            color: var(--danger);
+            border-color: var(--danger);
+        }
+
+        /* Bottom Nav */
+        .bottom-nav {
+            position: absolute;
+            bottom: 0;
+            width: 100%;
+            height: 65px;
+            background: white;
+            border-top: 1px solid var(--border-color);
+            display: flex;
+            justify-content: space-around;
+            align-items: center;
+            z-index: 90;
+        }
+
+        .nav-item {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            color: var(--text-sub);
+            font-size: 10px;
+            cursor: pointer;
+        }
+
+        .nav-item.active {
+            color: var(--primary);
+            font-weight: 700;
+        }
+
+        .nav-icon {
+            font-size: 20px;
+            margin-bottom: 2px;
+        }
+
+        .bs-badge {
+            display: inline-block;
+            background: var(--primary-light);
+            color: var(--primary);
+            font-size: 11px;
+            padding: 2px 8px;
+            border-radius: 10px;
+            font-weight: 600;
+        }
+    </style>
+</head>
+<body>
+
+<div class="app-shell">
+    <!-- Decorated Login Screen View -->
+    <div id="loginView" class="login-screen">
+        <div class="login-card">
+            <!-- Authentic Vector Seal matching image logo -->
+            <div class="logo-container">
+                <svg width="105" height="105" viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
+                    <circle cx="100" cy="100" r="95" fill="none" stroke="#2A2363" stroke-width="5"/>
+                    <circle cx="100" cy="100" r="86" fill="none" stroke="#2A2363" stroke-width="2"/>
+                    <circle cx="100" cy="100" r="56" fill="none" stroke="#2A2363" stroke-width="2"/>
+                    <!-- Hexagram Star -->
+                    <polygon points="100,46 148,130 52,130" fill="none" stroke="#2A2363" stroke-width="2.5"/>
+                    <polygon points="100,154 148,70 52,70" fill="none" stroke="#2A2363" stroke-width="2.5"/>
+                    <!-- Center Open Book -->
+                    <path d="M 85,92 Q 100,88 100,98 L 100,116 Q 100,106 85,110 Z" fill="#2A2363"/>
+                    <path d="M 115,92 Q 100,88 100,98 L 100,116 Q 100,106 115,110 Z" fill="#2A2363"/>
+                    <!-- Star Letters -->
+                    <text x="70" y="85" font-family="Arial" font-weight="bold" font-size="13" fill="#2A2363">D</text>
+                    <text x="96" y="65" font-family="Arial" font-weight="bold" font-size="13" fill="#2A2363">P</text>
+                    <text x="122" y="85" font-family="Arial" font-weight="bold" font-size="13" fill="#2A2363">E</text>
+                    <text x="122" y="120" font-family="Arial" font-weight="bold" font-size="13" fill="#2A2363">S</text>
+                    <text x="96" y="142" font-family="Arial" font-weight="bold" font-size="11" fill="#2A2363">2067</text>
+                    <text x="70" y="120" font-family="Arial" font-weight="bold" font-size="10" fill="#2A2363">Estd.</text>
+                    <!-- Circular Outer Text -->
+                    <path id="textPathOuter" d="M 22,100 A 78,78 0 1,1 178,100" fill="none"/>
+                    <text font-family="Arial" font-weight="bold" font-size="11.5" fill="#2A2363">
+                        <textPath href="#textPathOuter" startOffset="50%" text-anchor="middle">
+                            PARADISE ENGLISH SCHOOL ★
+                        </textPath>
+                    </text>
+                    <path id="textPathInner" d="M 178,100 A 78,78 0 0,1 22,100" fill="none"/>
+                    <text font-family="Arial" font-weight="bold" font-size="10" fill="#2A2363">
+                        <textPath href="#textPathInner" startOffset="50%" text-anchor="middle">
+                            Janak Nandini-4, Khajuri (Dhanusha)
+                        </textPath>
+                    </text>
+                </svg>
+            </div>
+
+            <h2 class="school-title">Paradise English School</h2>
+            <p class="school-subtitle">Janak Nandini-4, Khajuri (Dhanusha)</p>
+
+            <!-- Inputs -->
+            <div class="input-group">
+                <label>Username</label>
+                <div class="input-wrapper">
+                    <span class="input-icon">👤</span>
+                    <input type="text" id="loginUsername" placeholder="Enter your username">
+                </div>
+            </div>
+
+            <div class="input-group">
+                <label>Password</label>
+                <div class="input-wrapper">
+                    <span class="input-icon">🔒</span>
+                    <input type="password" id="loginPassword" placeholder="Enter your password">
+                </div>
+            </div>
+
+            <button class="btn-login" onclick="handleLogin()">Sign In to Portal</button>
+        </div>
+    </div>
+
+    <!-- Main Portal Views -->
+    <div id="mainApp" style="display:none; flex-direction:column; height:100%;">
+        <!-- Header -->
+        <div class="header">
+            <div>
+                <h1>Paradise English Boarding School</h1>
+                <span id="userRoleBadge" style="font-size: 10px; opacity: 0.9; text-transform: uppercase;"></span>
+            </div>
+            <div class="user-info">
+                <div class="avatar" id="userAvatar">S</div>
+                <button class="logout-btn" onclick="handleLogout()">Logout</button>
+            </div>
+        </div>
+
+        <!-- Dynamic Content Area -->
+        <div class="content-area" id="mainContent"></div>
+
+        <!-- Bottom Navigation Bar -->
+        <div class="bottom-nav">
+            <div class="nav-item active" onclick="switchTab('home', this)">
+                <span class="nav-icon">🏠</span>
+                <span>Home</span>
+            </div>
+            <div class="nav-item" onclick="switchTab('notices', this)">
+                <span class="nav-icon">🔔</span>
+                <span>Notices</span>
+            </div>
+            <div class="nav-item" onclick="switchTab('calendar', this)">
+                <span class="nav-icon">📅</span>
+                <span>Calendar</span>
+            </div>
+            <div class="nav-item" onclick="switchTab('menu', this)">
+                <span class="nav-icon">☰</span>
+                <span>Menu</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+    const classList = ['All Classes', 'PG', 'Nursery', 'LKG', 'UKG', 'Class 1', 'Class 2', 'Class 3', 'Class 4', 'Class 5'];
+    
+    let accounts = [
+        { id: 1, username: 'shikha', password: '1234', role: 'student', name: 'Shikha Kumari', class: 'Class 5', photo: 'https://images.unsplash.com/photo-1544005313-94ddf0286df2?w=100&auto=format&fit=crop&q=60' },
+        { id: 2, username: 'aarav', password: '1234', role: 'student', name: 'Aarav Sharma', class: 'Class 4', photo: 'https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?w=100&auto=format&fit=crop&q=60' },
+        { id: 101, username: 'teacher', password: '1234', role: 'teacher', name: 'Sujata Thapa', subject: 'English', photo: '' },
+        { id: 999, username: 'admin', password: '1234', role: 'admin', name: 'School Admin', photo: '' }
+    ];
+
+    let homeworks = [
+        { subject: 'English', details: 'Read Chapter 3 and write vocabulary meanings.', targetClass: 'All Classes', deadline: '2083 Shrawan 25 B.S.' },
+        { subject: 'OPT. Math', details: 'Complete Ex 6.2 (Q19 to Q24)', targetClass: 'Class 5', deadline: '2083 Shrawan 26 B.S.' },
+        { subject: 'Drawing', details: 'Color page 12 in activity book.', targetClass: 'PG', deadline: '2083 Shrawan 24 B.S.' }
+    ];
+
+    let notices = [
+        { title: 'School Reopen Notice', targetClass: 'All Classes', date: '2083 Shrawan 20 B.S.', detail: 'Classes restart tomorrow at 9:00 AM.' },
+        { title: 'Class 5 Special Exam', targetClass: 'Class 5', date: '2083 Shrawan 22 B.S.', detail: 'Model exam starting next week.' }
+    ];
+
+    let attendanceRecords = {
+        '1': 'Present',
+        '2': 'Present'
+    };
+
+    let currentUser = null;
+    let currentTab = 'home';
+
+    function handleLogin() {
+        const u = document.getElementById('loginUsername').value.trim();
+        const p = document.getElementById('loginPassword').value.trim();
+
+        const user = accounts.find(a => a.username.toLowerCase() === u.toLowerCase() && a.password === p);
+
+        if (user) {
+            currentUser = user;
+            document.getElementById('loginView').style.display = 'none';
+            document.getElementById('mainApp').style.display = 'flex';
+            
+            document.getElementById('userRoleBadge').innerText = user.role + (user.class ? ` (${user.class})` : '');
+            const avatarDiv = document.getElementById('userAvatar');
+            if(user.photo) {
+                avatarDiv.innerHTML = `<img src="${user.photo}">`;
+            } else {
+                avatarDiv.innerText = user.name.substring(0,2).toUpperCase();
+            }
+
+            switchTab('home');
+        } else {
+            alert('Invalid Username or Password!');
+        }
+    }
+
+    function handleLogout() {
+        currentUser = null;
+        document.getElementById('loginUsername').value = '';
+        document.getElementById('loginPassword').value = '';
+        document.getElementById('mainApp').style.display = 'none';
+        document.getElementById('loginView').style.display = 'flex';
+    }
+
+    function switchTab(tab, el) {
+        currentTab = tab;
+        if(el) {
+            document.querySelectorAll('.nav-item').forEach(i => i.classList.remove('active'));
+            el.classList.add('active');
+        }
+        renderTab();
+    }
+
+    function renderTab() {
+        const main = document.getElementById('mainContent');
+        if (currentTab === 'home') renderHome(main);
+        else if (currentTab === 'notices') renderNotices(main);
+        else if (currentTab === 'calendar') renderCalendar(main);
+        else if (currentTab === 'menu') renderMenu(main);
+    }
+
+    function renderHome(container) {
+        let userHW = homeworks;
+        if (currentUser.role === 'student') {
+            userHW = homeworks.filter(h => h.targetClass === 'All Classes' || h.targetClass === currentUser.class);
+        }
+
+        let userNotices = notices;
+        if (currentUser.role === 'student') {
+            userNotices = notices.filter(n => n.targetClass === 'All Classes' || n.targetClass === currentUser.class);
+        }
+
+        container.innerHTML = `
+            <div class="section-title">
+                <span>Welcome, ${currentUser.name}</span>
+                <span class="bs-badge">2083 Shrawan 23 B.S.</span>
+            </div>
+
+            <div class="card">
+                <div style="font-weight:600; font-size:13px; color:var(--text-sub); margin-bottom:10px;">✎ Homework Assigned</div>
+                ${userHW.length === 0 ? '<p style="font-size:12px; color:var(--text-sub);">No homework assigned.</p>' : ''}
+                ${userHW.map(h => `
+                    <div class="card-item">
+                        <div class="item-text">
+                            <h4>${h.subject} <span class="bs-badge">${h.targetClass}</span></h4>
+                            <p>${h.details}</p>
+                        </div>
+                        <div class="item-date">Due:<br>${h.deadline}</div>
+                    </div>
+                `).join('')}
+            </div>
+
+            <div class="section-title">Latest Updates</div>
+            <div class="card">
+                ${userNotices.length === 0 ? '<p style="font-size:12px; color:var(--text-sub);">No notices available.</p>' : ''}
+                ${userNotices.map(n => `
+                    <div class="card-item">
+                        <div class="icon-box">🔔</div>
+                        <div class="item-text">
+                            <h4>${n.title} <span class="bs-badge">${n.targetClass}</span></h4>
+                            <p>${n.detail}</p>
+                        </div>
+                        <div class="item-date">${n.date}</div>
+                    </div>
+                `).join('')}
+            </div>
+        `;
+    }
+
+    function renderNotices(container) {
+        let isStaff = currentUser.role === 'teacher' || currentUser.role === 'admin';
+        let filteredNotices = notices;
+        if(currentUser.role === 'student') {
+            filteredNotices = notices.filter(n => n.targetClass === 'All Classes' || n.targetClass === currentUser.class);
+        }
+
+        container.innerHTML = `
+            <div class="section-title">School Notices</div>
+
+            ${isStaff ? `
+                <div class="card">
+                    <div style="font-weight:600; font-size:13px; margin-bottom:8px;">Post New Notice</div>
+                    <div class="form-group">
+                        <label>Select Target Class</label>
+                        <select id="noticeClass">
+                            ${classList.map(c => `<option value="${c}">${c}</option>`).join('')}
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>Title</label>
+                        <input type="text" id="noticeTitle" placeholder="Notice Title">
+                    </div>
+                    <div class="form-group">
+                        <label>Details</label>
+                        <textarea id="noticeDetail" rows="2" placeholder="Write notice details..."></textarea>
+                    </div>
+                    <button class="btn" onclick="publishNotice()">Publish Notice</button>
+                </div>
+            ` : ''}
+
+            <div class="card">
+                ${filteredNotices.map(n => `
+                    <div class="card-item">
+                        <div class="icon-box">📌</div>
+                        <div class="item-text">
+                            <h4>${n.title}</h4>
+                            <p style="margin-top:2px;"><b>Target:</b> ${n.targetClass}</p>
+                            <p>${n.detail}</p>
+                        </div>
+                        <div class="item-date">${n.date}</div>
+                    </div>
+                `).join('')}
+            </div>
+        `;
+    }
+
+    function publishNotice() {
+        const targetClass = document.getElementById('noticeClass').value;
+        const title = document.getElementById('noticeTitle').value;
+        const detail = document.getElementById('noticeDetail').value;
+
+        if (title && detail) {
+            notices.unshift({ title, targetClass, detail, date: '2083 Shrawan 23 B.S.' });
+            alert('Notice posted successfully!');
+            renderNotices(document.getElementById('mainContent'));
+        }
+    }
+
+    function renderCalendar(container) {
+        container.innerHTML = `
+            <div class="section-title">Academic Calendar (2083 B.S.)</div>
+            <div class="card" style="text-align:center; padding:20px;">
+                <h3 style="color:var(--primary);">Shrawan 2083 / श्रावण २०८३</h3>
+                <p style="font-size:12px; color:var(--text-sub); margin-top:4px;">Paradise English School, Khajuri</p>
+                <hr style="margin:12px 0; border:none; border-top:1px solid var(--border-color);">
+                <div style="text-align:left; font-size:13px; line-height:1.8;">
+                    • <b>Shrawan 01:</b> Classes Resume<br>
+                    • <b>Shrawan 15:</b> Parent Teacher Meeting (PTM)<br>
+                    • <b>Shrawan 23:</b> Today<br>
+                    • <b>Bhadra 10:</b> First Terminal Examination
+                </div>
+            </div>
+        `;
+    }
+
+    function renderMenu(container) {
+        let isStaff = currentUser.role === 'teacher' || currentUser.role === 'admin';
+        let isAdmin = currentUser.role === 'admin';
+
+        container.innerHTML = `
+            <div class="section-title">App Features</div>
+            <div class="card">
+                <div class="card-item" onclick="openProfile()">
+                    <div class="icon-box">👤</div>
+                    <div class="item-text">
+                        <h4>My Profile</h4>
+                        <p>View account and class details</p>
+                    </div>
+                </div>
+
+                <div class="card-item" onclick="openAttendance()">
+                    <div class="icon-box">☑</div>
+                    <div class="item-text">
+                        <h4>Attendance</h4>
+                        <p>${isStaff ? 'Take / Edit class attendance' : 'View my attendance record'}</p>
+                    </div>
+                </div>
+
+                ${isStaff ? `
+                    <div class="card-item" onclick="openHomeworkForm()">
+                        <div class="icon-box">📖</div>
+                        <div class="item-text">
+                            <h4>Give Homework</h4>
+                            <p>Assign tasks for specific/all classes</p>
+                        </div>
+                    </div>
+                ` : ''}
+            </div>
+
+            ${isAdmin ? `
+                <div class="section-title">Admin Controls</div>
+                <div class="card">
+                    <div class="card-item" onclick="openManageUsers('student')">
+                        <div class="icon-box">👨‍🎓</div>
+                        <div class="item-text">
+                            <h4>Manage Students</h4>
+                            <p>Add student, photo & credentials</p>
+                        </div>
+                    </div>
+
+                    <div class="card-item" onclick="openManageUsers('teacher')">
+                        <div class="icon-box">👩‍🏫</div>
+                        <div class="item-text">
+                            <h4>Manage Teachers</h4>
+                            <p>Add teachers & assign subjects</p>
+                        </div>
+                    </div>
+
+                    <div class="card-item" onclick="openResetPasswordAdmin()">
+                        <div class="icon-box">🔑</div>
+                        <div class="item-text">
+                            <h4>Manage Passwords</h4>
+                            <p>Change password for any user/admin</p>
+                        </div>
+                    </div>
+                </div>
+            ` : ''}
+
+            <div class="card">
+                <div class="card-item" onclick="openChangeMyPassword()">
+                    <div class="icon-box">🔒</div>
+                    <div class="item-text">
+                        <h4>Change My Password</h4>
+                        <p>Update current login password</p>
+                    </div>
+                </div>
+            </div>
+        `;
+    }
+
+    function openProfile() {
+        const container = document.getElementById('mainContent');
+        container.innerHTML = `
+            <div class="section-title">Personal Profile Page</div>
+            <div class="card" style="text-align:center; padding:20px;">
+                <div class="avatar" style="width:70px; height:70px; margin:0 auto 10px auto; font-size:24px;">
+                    ${currentUser.photo ? `<img src="${currentUser.photo}">` : currentUser.name.substring(0,2)}
+                </div>
+                <h3>${currentUser.name}</h3>
+                <p style="color:var(--text-sub); font-size:12px;">Username: @${currentUser.username}</p>
+                
+                <div style="text-align:left; margin-top:15px; font-size:13px; line-height:1.8;">
+                    <p><b>Role:</b> ${currentUser.role.toUpperCase()}</p>
+                    ${currentUser.class ? `<p><b>Class:</b> ${currentUser.class}</p>` : ''}
+                    ${currentUser.subject ? `<p><b>Subject:</b> ${currentUser.subject}</p>` : ''}
+                    <p><b>School:</b> Paradise English Boarding School</p>
+                    <p><b>Address:</b> Janak Nandini-4, Khajuri (Dhanusha)</p>
+                </div>
+            </div>
+        `;
+    }
+
+    function openHomeworkForm() {
+        const container = document.getElementById('mainContent');
+        container.innerHTML = `
+            <div class="section-title">Assign Homework</div>
+            <div class="card">
+                <div class="form-group">
+                    <label>Select Target Class</label>
+                    <select id="hwClass">
+                        ${classList.map(c => `<option value="${c}">${c}</option>`).join('')}
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>Subject</label>
+                    <input type="text" id="hwSubject" placeholder="e.g. English / Nepali / Science">
+                </div>
+                <div class="form-group">
+                    <label>Homework Details</label>
+                    <textarea id="hwDetails" rows="3" placeholder="Specify tasks..."></textarea>
+                </div>
+                <div class="form-group">
+                    <label>Submission Deadline (B.S.)</label>
+                    <input type="text" id="hwDeadline" value="2083 Shrawan 26 B.S.">
+                </div>
+                <button class="btn" onclick="publishHomework()">Assign Homework</button>
+            </div>
+        `;
+    }
+
+    function publishHomework() {
+        const targetClass = document.getElementById('hwClass').value;
+        const subject = document.getElementById('hwSubject').value;
+        const details = document.getElementById('hwDetails').value;
+        const deadline = document.getElementById('hwDeadline').value;
+
+        if (subject && details) {
+            homeworks.unshift({ targetClass, subject, details, deadline });
+            alert('Homework published successfully!');
+            switchTab('home');
+        }
+    }
+
+    function openAttendance() {
+        const container = document.getElementById('mainContent');
+        let isStaff = currentUser.role === 'teacher' || currentUser.role === 'admin';
+
+        container.innerHTML = `
+            <div class="section-title">Attendance Management</div>
+            ${isStaff ? `
+                <div class="card">
+                    <div class="form-group">
+                        <label>Select Class</label>
+                        <select id="attClass" onchange="renderAttendanceList(this.value)">
+                            ${classList.filter(c => c !== 'All Classes').map(c => `<option value="${c}">${c}</option>`).join('')}
+                        </select>
+                    </div>
+                </div>
+            ` : ''}
+
+            <div class="card" id="attendanceList"></div>
+        `;
+
+        renderAttendanceList(currentUser.class || 'Class 5');
+    }
+
+    function renderAttendanceList(selectedClass) {
+        const listContainer = document.getElementById('attendanceList');
+        let isStaff = currentUser.role === 'teacher' || currentUser.role === 'admin';
+
+        let targetStudents = accounts.filter(a => a.role === 'student' && (a.class === selectedClass || (!isStaff && a.id === currentUser.id)));
+
+        if (targetStudents.length === 0) {
+            listContainer.innerHTML = `<p style="font-size:12px; color:var(--text-sub);">No students registered in ${selectedClass}.</p>`;
+            return;
+        }
+
+        listContainer.innerHTML = targetStudents.map(st => `
+            <div class="att-row">
+                <div class="att-student">
+                    <img src="${st.photo || 'https://via.placeholder.com/40'}" alt="${st.name}">
+                    <div>
+                        <h4 style="font-size:13px;">${st.name}</h4>
+                        <span style="font-size:11px; color:var(--text-sub);">${st.class}</span>
+                    </div>
+                </div>
+                ${isStaff ? `
+                    <div class="att-actions">
+                        <button class="btn-toggle ${attendanceRecords[st.id] === 'Present' ? 'present' : ''}" onclick="setAttendance(${st.id}, 'Present', this)">Present</button>
+                        <button class="btn-toggle ${attendanceRecords[st.id] === 'Absent' ? 'absent' : ''}" onclick="setAttendance(${st.id}, 'Absent', this)">Absent</button>
+                    </div>
+                ` : `
+                    <span class="bs-badge">${attendanceRecords[st.id] || 'Present'}</span>
+                `}
+            </div>
+        `).join('');
+    }
+
+    function setAttendance(id, status, btn) {
+        attendanceRecords[id] = status;
+        const parent = btn.parentElement;
+        parent.querySelectorAll('.btn-toggle').forEach(b => b.className = 'btn-toggle');
+        btn.classList.add(status.toLowerCase());
+    }
+
+    function openManageUsers(type) {
+        const container = document.getElementById('mainContent');
+        container.innerHTML = `
+            <div class="section-title">Admin: Add ${type === 'student' ? 'Student' : 'Teacher'}</div>
+            <div class="card">
+                <div class="form-group">
+                    <label>Full Name</label>
+                    <input type="text" id="nuName" placeholder="Full name">
+                </div>
+                <div class="form-group">
+                    <label>Username</label>
+                    <input type="text" id="nuUser" placeholder="Login username">
+                </div>
+                <div class="form-group">
+                    <label>Password</label>
+                    <input type="password" id="nuPass" placeholder="Login password">
+                </div>
+                ${type === 'student' ? `
+                    <div class="form-group">
+                        <label>Assign Class</label>
+                        <select id="nuClass">
+                            ${classList.filter(c => c !== 'All Classes').map(c => `<option value="${c}">${c}</option>`).join('')}
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>Upload Picture (URL)</label>
+                        <input type="text" id="nuPhoto" placeholder="Image URL">
+                    </div>
+                ` : `
+                    <div class="form-group">
+                        <label>Subject</label>
+                        <input type="text" id="nuSubject" placeholder="e.g. Mathematics">
+                    </div>
+                `}
+                <button class="btn btn-success" onclick="saveNewUser('${type}')">Create Account</button>
+            </div>
+        `;
+    }
+
+    function saveNewUser(type) {
+        const name = document.getElementById('nuName').value;
+        const username = document.getElementById('nuUser').value;
+        const password = document.getElementById('nuPass').value;
+
+        if (name && username && password) {
+            let newUser = {
+                id: Date.now(),
+                name,
+                username,
+                password,
+                role: type,
+                photo: type === 'student' ? (document.getElementById('nuPhoto').value || 'https://via.placeholder.com/40') : ''
+            };
+
+            if (type === 'student') {
+                newUser.class = document.getElementById('nuClass').value;
+                attendanceRecords[newUser.id] = 'Present';
+            } else {
+                newUser.subject = document.getElementById('nuSubject').value;
+            }
+
+            accounts.push(newUser);
+            alert(`New ${type} account (@${username}) created successfully!`);
+            renderMenu(document.getElementById('mainContent'));
+        } else {
+            alert('Please fill all required fields!');
+        }
+    }
+
+    function openResetPasswordAdmin() {
+        const container = document.getElementById('mainContent');
+        container.innerHTML = `
+            <div class="section-title">Admin: Manage Passwords</div>
+            <div class="card">
+                <div class="form-group">
+                    <label>Select User</label>
+                    <select id="resetUserSelect">
+                        ${accounts.map(a => `<option value="${a.id}">${a.name} (@${a.username}) - ${a.role}</option>`).join('')}
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>New Password</label>
+                    <input type="password" id="resetNewPass" placeholder="Enter new password">
+                </div>
+                <button class="btn btn-danger" onclick="adminChangePassword()">Update User Password</button>
+            </div>
+        `;
+    }
+
+    function adminChangePassword() {
+        const userId = parseInt(document.getElementById('resetUserSelect').value);
+        const newPass = document.getElementById('resetNewPass').value;
+
+        if (newPass) {
+            const acc = accounts.find(a => a.id === userId);
+            if (acc) {
+                acc.password = newPass;
+                alert(`Password updated for ${acc.name}!`);
+                renderMenu(document.getElementById('mainContent'));
+            }
+        }
+    }
+
+    function openChangeMyPassword() {
+        const container = document.getElementById('mainContent');
+        container.innerHTML = `
+            <div class="section-title">Change My Password</div>
+            <div class="card">
+                <div class="form-group">
+                    <label>New Password</label>
+                    <input type="password" id="myNewPass" placeholder="Enter new password">
+                </div>
+                <button class="btn" onclick="updateMyPassword()">Save New Password</button>
+            </div>
+        `;
+    }
+
+    function updateMyPassword() {
+        const p = document.getElementById('myNewPass').value;
+        if(p) {
+            currentUser.password = p;
+            alert('Your password has been changed successfully!');
+            switchTab('menu');
+        }
+    }
+</script>
+
+</body>
+</html>
